@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TaskFlow — A focused task management workspace.">
+  <title>TaskFlow</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+      <button
+        type="button"
+        id="mobile-menu-btn"
+        class="icon-btn"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="app-sidebar"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <span class="wordmark">TaskFlow</span>
+
+      <button
+        type="button"
+        id="mobile-theme-toggle"
+        class="icon-btn theme-toggle-btn"
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+        title="Toggle theme"
+      >
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+    <!-- Sidebar -->
+    <aside id="app-sidebar" class="sidebar" aria-label="Workspace navigation">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <span class="wordmark">TaskFlow</span>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Views">
+          <ul class="nav-list">
+            <li>
+              <button type="button" class="nav-item is-active" data-view="inbox" aria-current="page">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+                  <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+                </svg>
+                <span class="nav-label">Inbox</span>
+                <span class="nav-count" id="nav-count-inbox">0</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-view="today">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <span class="nav-label">Today</span>
+                <span class="nav-count" id="nav-count-today">0</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-view="upcoming">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span class="nav-label">Upcoming</span>
+                <span class="nav-count" id="nav-count-upcoming">0</span>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="nav-item" data-view="completed">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+                <span class="nav-label">Completed</span>
+                <span class="nav-count" id="nav-count-completed">0</span>
+              </button>
+            </li>
+          </ul>
+
+          <div class="nav-section">
+            <h2 class="nav-section-title">Categories</h2>
+            <ul class="nav-list">
+              <li>
+                <button type="button" class="nav-item" data-view="category:Work">
+                  <span class="nav-dot" aria-hidden="true"></span>
+                  <span class="nav-label">Work</span>
+                  <span class="nav-count" id="nav-count-Work">0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-view="category:Study">
+                  <span class="nav-dot" aria-hidden="true"></span>
+                  <span class="nav-label">Study</span>
+                  <span class="nav-count" id="nav-count-Study">0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-view="category:Personal">
+                  <span class="nav-dot" aria-hidden="true"></span>
+                  <span class="nav-label">Personal</span>
+                  <span class="nav-count" id="nav-count-Personal">0</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" class="nav-item" data-view="category:Project">
+                  <span class="nav-dot" aria-hidden="true"></span>
+                  <span class="nav-label">Project</span>
+                  <span class="nav-count" id="nav-count-Project">0</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button
+          type="button"
+          id="theme-toggle"
+          class="sidebar-utility-btn theme-toggle-btn"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <span id="theme-toggle-label">Dark mode</span>
+        </button>
+
+        <p class="storage-note">Saved locally</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <div class="workspace-container">
+        <!-- Page Header -->
+        <header class="page-header">
+          <div class="page-title-group">
+            <h1 id="page-title" class="page-title">Tasks</h1>
+            <p id="task-summary" class="task-summary">0 tasks · 0 completed · 0 remaining</p>
+          </div>
+        </header>
+
+        <!-- Search, Filter & Sort Toolbar -->
+        <section class="toolbar" aria-label="Search, filter, and sort tasks">
+          <div class="filter-tabs" role="group" aria-label="Filter tasks">
+            <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false">Completed</button>
+            <button type="button" class="filter-btn" data-filter="high" aria-pressed="false">High Priority</button>
+          </div>
+
+          <div class="toolbar-right">
+            <div class="search-field">
+              <label for="search-input" class="sr-only">Search tasks</label>
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="input search-input"
+                placeholder="Search tasks..."
+                autocomplete="off"
+              >
+              <button
+                type="button"
+                id="search-clear"
+                class="search-clear-btn"
+                aria-label="Clear search"
+                hidden
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+
+            <div class="sort-field">
+              <label for="sort-select" class="sort-label">Sort:</label>
+              <select id="sort-select" class="select sort-select" aria-label="Sort tasks">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="dueDate">Due date</option>
+                <option value="priority">Priority</option>
+                <option value="alphabetical">Alphabetical</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Compact Inline Task Composer -->
+        <section class="composer-section" aria-label="Add a task">
+          <button
+            type="button"
+            id="composer-trigger"
+            class="composer-trigger"
+            aria-expanded="false"
+            aria-controls="task-form"
+          >
+            <span class="composer-plus" aria-hidden="true">+</span>
+            <span>Add a task...</span>
+          </button>
+
+          <form id="task-form" class="composer-form" novalidate hidden>
+            <div class="composer-fields">
+              <label for="task-title" class="sr-only">Task title</label>
+              <input
+                type="text"
+                id="task-title"
+                name="title"
+                class="composer-title-input"
+                placeholder="Task title"
+                maxlength="140"
+                autocomplete="off"
+                required
+                aria-describedby="title-error"
+              >
+              <p id="title-error" class="field-error" role="alert" aria-live="polite"></p>
+
+              <label for="task-description" class="sr-only">Description</label>
+              <textarea
+                id="task-description"
+                name="description"
+                class="composer-desc-input"
+                rows="2"
+                placeholder="Description (optional)"
+                maxlength="500"
+              ></textarea>
+            </div>
+
+            <div class="composer-footer">
+              <div class="composer-meta">
+                <div class="meta-control">
+                  <label for="task-due-date" class="sr-only">Due date</label>
+                  <input
+                    type="date"
+                    id="task-due-date"
+                    name="dueDate"
+                    class="input input-compact"
+                    aria-label="Due date"
+                  >
+                </div>
+
+                <div class="meta-control">
+                  <label for="task-priority" class="sr-only">Priority</label>
+                  <select id="task-priority" name="priority" class="select input-compact" aria-label="Priority">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                  </select>
+                </div>
+
+                <div class="meta-control">
+                  <label for="task-category" class="sr-only">Category</label>
+                  <select id="task-category" name="category" class="select input-compact" aria-label="Category">
+                    <option value="Work">Work</option>
+                    <option value="Study">Study</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Project">Project</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="composer-actions">
+                <button type="button" id="composer-cancel" class="btn btn-ghost">Cancel</button>
+                <button type="submit" id="add-task-btn" class="btn btn-primary">Add task</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Task List -->
+        <section class="task-list-section" aria-label="Task list">
+          <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+          <!-- Minimal Empty State -->
+          <div id="empty-state" class="empty-state" hidden>
+            <h2 id="empty-state-title" class="empty-state-title">No tasks yet</h2>
+            <p id="empty-state-message" class="empty-state-message">Add your first task to get started.</p>
+            <button type="button" id="empty-state-cta" class="btn btn-secondary">+ Add task</button>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Edit Task Modal -->
+  <div id="edit-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="edit-modal-title" class="modal-title">Edit task</h2>
+        <button type="button" id="edit-close-btn" class="icon-btn icon-btn-sm" aria-label="Close edit dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="edit-form" class="modal-body" novalidate>
+        <input type="hidden" id="edit-task-id">
+
+        <div class="field-group">
+          <label for="edit-title" class="field-label">Task title</label>
+          <input
+            type="text"
+            id="edit-title"
+            class="input"
+            maxlength="140"
+            required
+            aria-describedby="edit-title-error"
+          >
+          <p id="edit-title-error" class="field-error" role="alert" aria-live="polite"></p>
+        </div>
+
+        <div class="field-group">
+          <label for="edit-description" class="field-label">Description</label>
+          <textarea
+            id="edit-description"
+            class="input textarea"
+            rows="3"
+            maxlength="500"
+          ></textarea>
+        </div>
+
+        <div class="modal-grid">
+          <div class="field-group">
+            <label for="edit-category" class="field-label">Category</label>
+            <select id="edit-category" class="select">
+              <option value="Work">Work</option>
+              <option value="Study">Study</option>
+              <option value="Personal">Personal</option>
+              <option value="Project">Project</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="edit-priority" class="field-label">Priority</label>
+            <select id="edit-priority" class="select">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+
+          <div class="field-group modal-grid-full">
+            <label for="edit-due-date" class="field-label">Due date</label>
+            <input type="date" id="edit-due-date" class="input">
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="edit-cancel-btn" class="btn btn-ghost">Cancel</button>
+          <button type="submit" id="edit-save-btn" class="btn btn-primary">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title" hidden>
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-header">
+        <h2 id="delete-modal-title" class="modal-title">Delete task?</h2>
+      </div>
+
+      <div class="modal-body">
+        <p class="delete-copy">
+          Are you sure you want to delete <span id="delete-task-name" class="delete-task-name">this task</span>? This action cannot be undone.
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="delete-cancel-btn" class="btn btn-ghost">Cancel</button>
+        <button type="button" id="delete-confirm-btn" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
